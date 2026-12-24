@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHLOE SPACES AND HOMES | From Empty Space To Move-In Ready</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Playfair Display (Architectural Serif) & Inter (Clean Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              charcoal: '#111111',
+              obsidian: '#1A1A1A',
+              stonebg: '#F5F3EF',
+              brass: '#C5A059',
+              'brass-light': '#D9B978',
+              'brass-dark': '#9E7D3F',
+            },
+            fontFamily: {
+              serif: ['"Playfair Display"', 'Georgia', 'serif'],
+              sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #111111;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C5A059;
+      border-radius: 999px;
+    }
+
+    /* Subtle Hero Zoom Animation */
+    @keyframes slowZoom {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    .animate-slow-zoom {
+      animation: slowZoom 24s ease-in-out infinite;
+    }
+
+    /* Hotspot Pulse */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 14px rgba(197, 160, 89, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(197, 160, 89, 0); }
+    }
+    .hotspot-dot {
+      animation: pulseRing 2.2s infinite;
+    }
+
+    /* Comparison Slider Styling */
+    .compare-container {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    /* Custom Fade In */
+    .fade-in {
+      animation: fadeIn 0.45s ease forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-stonebg text-charcoal font-sans antialiased selection:bg-brass selection:text-charcoal">
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-500 bg-transparent text-stonebg">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
+      <!-- Brand Identity -->
+      <a href="#hero" class="flex flex-col leading-none group">
+        <span class="font-serif text-xl md:text-2xl tracking-[0.14em] font-semibold text-white group-hover:text-brass transition-colors">
+          CHLOE SPACES AND HOMES
+        </span>
+        <span class="text-[9px] uppercase tracking-[0.28em] text-brass mt-1 font-medium">
+          Designing Spaces. Creating Homes.
+        </span>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden lg:flex items-center gap-9 text-xs uppercase tracking-[0.2em] font-medium text-stonebg/85">
+        <a href="#spaces" class="hover:text-brass transition-colors">Spaces</a>
+        <a href="#transformations" class="hover:text-brass transition-colors">Transformations</a>
+        <a href="#studio" class="hover:text-brass transition-colors">Kitchens & Wardrobes</a>
+        <a href="#diaspora" class="hover:text-brass transition-colors">Remote Setup</a>
+      </nav>
+
+      <!-- Action Button -->
+      <div class="flex items-center gap-4">
+        <a href="#configurator" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 bg-brass hover:bg-brass-light text-charcoal text-xs uppercase tracking-[0.18em] font-semibold rounded-full transition-all shadow-lg">
+          Build & Setup
+        </a>
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2 text-white hover:text-brass transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-charcoal/95 backdrop-blur-md border-t border-white/10 px-6 py-6 space-y-4">
+      <a href="#spaces" class="block text-xs uppercase tracking-[0.2em] text-stonebg hover:text-brass py-1">Spaces & 360° Tours</a>
+      <a href="#transformations" class="block text-xs uppercase tracking-[0.2em] text-stonebg hover:text-brass py-1">Before & After</a>
+      <a href="#studio" class="block text-xs uppercase tracking-[0.2em] text-stonebg hover:text-brass py-1">Kitchens & Wardrobes</a>
+      <a href="#diaspora" class="block text-xs uppercase tracking-[0.2em] text-stonebg hover:text-brass py-1">Diaspora Remote Setup</a>
+      <a href="#configurator" class="inline-block mt-2 px-6 py-3 bg-brass text-charcoal text-xs uppercase tracking-[0.18em] font-semibold rounded-full">Start Your Brief</a>
+    </div>
+  </header>
+
+  <!-- ==================== 1. HERO SECTION ==================== -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-charcoal">
+    <!-- Dramatic Architectural Backdrop -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85"
+        onerror="this.src='https://placehold.co/1920x1080/111111/C5A059?text=Kampala+Living'"
+        alt="Luxury modern architectural living space"
+        class="w-full h-full object-cover animate-slow-zoom opacity-55"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-charcoal/80 via-charcoal/55 to-charcoal"></div>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 max-w-5xl mx-auto px-6 text-center pt-24 pb-16">
+      <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-brass/40 bg-charcoal/40 backdrop-blur-sm mb-8">
+        <span class="w-1.5 h-1.5 rounded-full bg-brass"></span>
+        <span class="text-[10px] md:text-xs uppercase tracking-[0.26em] text-brass-light font-medium">
+          Elite Condo Solutions &bull; Uganda
+        </span>
+      </div>
+
+      <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-normal tracking-tight text-white leading-[1.06] mb-6">
+        From Empty Space <span class="italic text-brass">To Move-In</span> Ready
+      </h1>
+
+      <p class="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-stonebg/85 font-light leading-relaxed mb-12">
+        Your One-Stop Partner for Condos, Homes &amp; Interior Finishing in Uganda. We guide you through: <span class="text-brass font-medium">Buy &rarr; Design &rarr; Furnish &rarr; Move-In Ready.</span>
+      </p>
+
+      <!-- Two Bold Immediate Paths -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+        <a
+          href="#spaces"
+          class="w-full sm:w-auto px-9 py-4 bg-brass hover:bg-brass-light text-charcoal text-xs uppercase tracking-[0.2em] font-semibold rounded-full transition-all duration-300 shadow-2xl hover:-translate-y-0.5"
+        >
+          Explore Spaces
+        </a>
+        <a
+          href="#configurator"
+          class="w-full sm:w-auto px-9 py-4 bg-transparent hover:bg-white/10 text-white border border-white/40 hover:border-brass text-xs uppercase tracking-[0.2em] font-semibold rounded-full transition-all duration-300 backdrop-blur-sm hover:-translate-y-0.5"
+        >
+          Build & Setup
+        </a>
+      </div>
+
+      <!-- Bottom Quick Pillars -->
+      <div class="mt-20 pt-8 border-t border-white/15 grid grid-cols-2 md:grid-cols-4 gap-6 text-left max-w-4xl mx-auto">
+        <div>
+          <p class="font-serif text-2xl text-brass">360° VR</p>
+          <p class="text-[11px] uppercase tracking-[0.18em] text-stonebg/70 mt-1">Interactive Walkthroughs</p>
+        </div>
+        <div>
+          <p class="font-serif text-2xl text-brass">3–5 Weeks</p>
+          <p class="text-[11px] uppercase tracking-[0.18em] text-stonebg/70 mt-1">Kitchen & Wardrobe Build</p>
+        </div>
+        <div>
+          <p class="font-serif text-2xl text-brass">100%</p>
+          <p class="text-[11px] uppercase tracking-[0.18em] text-stonebg/70 mt-1">Turnkey Move-In Ready</p>
+        </div>
+        <div>
+          <p class="font-serif text-2xl text-brass">Diaspora</p>
+          <p class="text-[11px] uppercase tracking-[0.18em] text-stonebg/70 mt-1">Remote Setup From Abroad</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. CURATED SPACES & 360° VR TOURS ==================== -->
+  <section id="spaces" class="py-24 md:py-32 px-6 md:px-10 bg-stonebg">
+    <div class="max-w-7xl mx-auto">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+        <div class="max-w-2xl">
+          <span class="text-xs uppercase tracking-[0.26em] text-brass-dark font-semibold">Curated Portfolio</span>
+          <h2 class="font-serif text-4xl md:text-5xl text-charcoal mt-3 leading-tight">
+            Move-In Ready Spaces <br class="hidden sm:block" />&amp; Furnished Apartments
+          </h2>
+        </div>
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap gap-2" id="filter-bar">
+          <button data-filter="all" class="filter-btn active px-4 py-2 text-xs uppercase tracking-[0.15em] rounded-full bg-charcoal text-white transition-all">All</button>
+          <button data-filter="available" class="filter-btn px-4 py-2 text-xs uppercase tracking-[0.15em] rounded-full border border-charcoal/20 text-charcoal hover:border-brass transition-all">Available Now</button>
+          <button data-filter="furnished" class="filter-btn px-4 py-2 text-xs uppercase tracking-[0.15em] rounded-full border border-charcoal/20 text-charcoal hover:border-brass transition-all">Furnished</button>
+          <button data-filter="sale" class="filter-btn px-4 py-2 text-xs uppercase tracking-[0.15em] rounded-full border border-charcoal/20 text-charcoal hover:border-brass transition-all">For Sale</button>
+        </div>
+      </div>
+
+      <!-- Property Cards Grid -->
+      <div id="listings-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Populated dynamically via JS for clean editing later -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. INTERACTIVE BEFORE & AFTER SLIDER ==================== -->
+  <section id="transformations" class="py-24 md:py-32 px-6 md:px-10 bg-charcoal text-stonebg">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs uppercase tracking-[0.26em] text-brass font-semibold">Proof of Execution</span>
+        <h2 class="font-serif text-4xl md:text-5xl text-white mt-3">
+          From Raw Shell to Move-In Ready
+        </h2>
+        <p class="text-stonebg/75 text-sm md:text-base mt-4 font-light leading-relaxed">
+          Drag the slider left or right to witness how our team transforms unfinished Kampala concrete shells into bespoke, fully furnished living environments.
+        </p>
+
+        <!-- Mode Toggle Tabs -->
+        <div class="inline-flex p-1.5 bg-obsidian border border-white/10 rounded-full mt-8">
+          <button id="tab-living" onclick="switchTransformation('living')" class="px-6 py-2.5 text-xs uppercase tracking-[0.18em] rounded-full bg-brass text-charcoal font-semibold transition-all">
+            Living & Setup
+          </button>
+          <button id="tab-kitchen" onclick="switchTransformation('kitchen')" class="px-6 py-2.5 text-xs uppercase tracking-[0.18em] rounded-full text-stonebg/75 hover:text-white font-semibold transition-all">
+            Bespoke Kitchen
+          </button>
+        </div>
+      </div>
+
+      <!-- Draggable Split-Screen Comparison Container -->
+      <div id="compare-container" class="compare-container relative w-full aspect-[16/10] md:aspect-[16/9] rounded-2xl overflow-hidden border border-white/15 shadow-2xl cursor-ew-resize">
+        <!-- AFTER Image (Right / Background) -->
+        <img
+          id="after-img"
+          src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85"
+          onerror="this.src='https://placehold.co/1600x900/222222/C5A059?text=Finished+Luxury+Interior'"
+          alt="Finished turnkey interior"
+          class="absolute inset-0 w-full h-full object-cover pointer-events-none"
+        />
+
+        <!-- BEFORE Image (Left / Clipped Overlay) -->
+        <div id="before-wrapper" class="absolute inset-0 overflow-hidden" style="width: 50%;">
+          <img
+            id="before-img"
+            src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=80"
+            onerror="this.src='https://placehold.co/1600x900/333333/FFFFFF?text=Raw+Concrete+Shell'"
+            alt="Unfinished raw concrete shell"
+            class="absolute inset-0 w-full h-full object-cover max-w-none pointer-events-none"
+            style="filter: grayscale(40%) contrast(1.05);"
+          />
+          <!-- Label Before -->
+          <span class="absolute bottom-5 left-5 px-3.5 py-1.5 bg-charcoal/85 backdrop-blur-sm text-white text-[10px] uppercase tracking-[0.2em] rounded-full border border-white/20">
+            Before &bull; Raw Shell
+          </span>
+        </div>
+
+        <!-- Label After -->
+        <span class="absolute bottom-5 right-5 px-3.5 py-1.5 bg-brass/95 text-charcoal font-semibold text-[10px] uppercase tracking-[0.2em] rounded-full shadow-lg">
+          After &bull; Move-In Ready
+        </span>
+
+        <!-- Drag Handle Line -->
+        <div id="slider-handle" class="absolute top-0 bottom-0 w-0.5 bg-brass z-20 pointer-events-none" style="left: 50%;">
+          <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-charcoal border-2 border-brass shadow-2xl flex items-center justify-center text-brass">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3m8-6l3 3-3 3" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transformation Caption Bar -->
+      <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 px-2 text-xs text-stonebg/70">
+        <p id="transform-caption">
+          <span class="text-brass font-semibold">Location:</span> Kololo Penthouse Suite &bull; Full sourcing, lighting, custom joinery &amp; staging delivered in 4 weeks.
+        </p>
+        <a href="#configurator" onclick="preselectService('Full Turnkey Setup')" class="text-brass hover:text-brass-light uppercase tracking-[0.18em] font-semibold underline underline-offset-4">
+          Transform My Unit &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. BESPOKE KITCHENS & WARDROBES STUDIO ==================== -->
+  <section id="studio" class="py-24 md:py-32 px-6 md:px-10 bg-stonebg">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Editorial Intro -->
+        <div class="lg:col-span-5 lg:sticky lg:top-28">
+          <span class="text-xs uppercase tracking-[0.26em] text-brass-dark font-semibold">Bespoke Studio</span>
+          <h2 class="font-serif text-4xl md:text-5xl text-charcoal mt-3 leading-tight">
+            Complete. Style. Transform.
+          </h2>
+          <p class="text-charcoal/75 text-sm md:text-base mt-5 leading-relaxed font-light">
+            We help condo owners bridge the gap between handover and move-in—solving missing kitchen cabinets, missing wardrobes, unfinished empty spaces, and supplier coordination for both local and diaspora clients.
+          </p>
+
+          <!-- Timeline Highlight -->
+          <div class="mt-8 p-6 bg-white rounded-2xl border border-charcoal/10 shadow-sm flex items-center justify-between">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.22em] text-brass-dark font-semibold">Typical Installation Timeline</p>
+              <p class="font-serif text-2xl text-charcoal mt-1">3 – 5 Weeks</p>
+            </div>
+            <div class="w-12 h-12 rounded-full bg-stonebg flex items-center justify-center text-brass-dark">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Specs Checklist -->
+          <ul class="mt-8 space-y-3 text-sm text-charcoal/80">
+            <li class="flex items-center gap-3">
+              <span class="w-2 h-2 rounded-full bg-brass"></span>
+              Kitchen Cabinet Installation &amp; Tailored Wardrobe Solutions
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-2 h-2 rounded-full bg-brass"></span>
+              Sourcing, Shopping, Space Styling &amp; Furniture Recommendations
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-2 h-2 rounded-full bg-brass"></span>
+              Airbnb Setup &amp; Seamless Move-In Preparation
+            </li>
+          </ul>
+
+          <a
+            href="#configurator"
+            onclick="preselectService('Custom Kitchen & Wardrobes')"
+            class="inline-flex items-center gap-3 mt-9 px-8 py-4 bg-charcoal hover:bg-obsidian text-white text-xs uppercase tracking-[0.2em] font-semibold rounded-full transition-all shadow-xl"
+          >
+            Request Studio Quote
+            <span class="text-brass">&rarr;</span>
+          </a>
+        </div>
+
+        <!-- Editorial Lookbook Material Cards -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <!-- Material 1: Actual Client Photo IMG_6985.jpg -->
+          <div class="group bg-white rounded-2xl overflow-hidden border border-charcoal/10 shadow-sm hover:shadow-xl transition-all duration-300">
+            <div class="aspect-[4/3] overflow-hidden bg-charcoal">
+              <img
+                src="IMG_6985.jpg"
+                onerror="this.src='https://placehold.co/800x600/222222/C5A059?text=LED+Fridge+Cabinetry'"
+                alt="Custom dark gloss fridge surround with warm LED shelving by Chloe Spaces and Homes"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+            </div>
+            <div class="p-6">
+              <p class="text-[10px] uppercase tracking-[0.22em] text-brass-dark font-semibold">Recent Installation &bull; Real Project</p>
+              <h3 class="font-serif text-xl text-charcoal mt-1">LED Display &amp; Fridge Surround</h3>
+              <p class="text-xs text-charcoal/70 mt-2 leading-relaxed">Custom dark high-gloss cabinetry paired with warm 2700K illuminated side shelving.</p>
+            </div>
+          </div>
+
+          <!-- Material 2: Actual Client Photo IMG_6987.jpg -->
+          <div class="group bg-white rounded-2xl overflow-hidden border border-charcoal/10 shadow-sm hover:shadow-xl transition-all duration-300">
+            <div class="aspect-[4/3] overflow-hidden bg-charcoal">
+              <img
+                src="IMG_6987.jpg"
+                onerror="this.src='https://placehold.co/800x600/222222/C5A059?text=Quartz+Worktop+%26+Sink'"
+                alt="White marble-effect countertop with black undermount sink and LED backsplash"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+            </div>
+            <div class="p-6">
+              <p class="text-[10px] uppercase tracking-[0.22em] text-brass-dark font-semibold">Worktops &amp; Appliances</p>
+              <h3 class="font-serif text-xl text-charcoal mt-1">Integrated Sink &amp; LED Task Lighting</h3>
+              <p class="text-xs text-charcoal/70 mt-2 leading-relaxed">Sleek black double sink set into a veined white worktop with under-cabinet strip lighting.</p>
+            </div>
+          </div>
+
+          <!-- Material 3: Actual Client Photo IMG_6988.jpg -->
+          <div class="group bg-white rounded-2xl overflow-hidden border border-charcoal/10 shadow-sm hover:shadow-xl transition-all duration-300">
+            <div class="aspect-[4/3] overflow-hidden bg-charcoal">
+              <img
+                src="IMG_6988.jpg"
+                onerror="this.src='https://placehold.co/800x600/222222/C5A059?text=Two-Tone+Cabinetry'"
+                alt="Two-tone white and black high-gloss kitchen cabinets with built-in oven"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+            </div>
+            <div class="p-6">
+              <p class="text-[10px] uppercase tracking-[0.22em] text-brass-dark font-semibold">Two-Tone Finish</p>
+              <h3 class="font-serif text-xl text-charcoal mt-1">Black &amp; White High-Gloss Kitchen</h3>
+              <p class="text-xs text-charcoal/70 mt-2 leading-relaxed">Full-height cabinetry featuring built-in microwave/oven housing and sleek chrome trims.</p>
+            </div>
+          </div>
+
+          <!-- Material 4: Real Project Video Showcase -->
+          <div class="group bg-charcoal text-stonebg rounded-2xl overflow-hidden border border-brass/30 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+            <div class="aspect-[4/3] overflow-hidden bg-black relative">
+              <video
+                src="kitchen-upgrade.mp4"
+                poster="IMG_6988.jpg"
+                controls
+                playsinline
+                muted
+                class="w-full h-full object-cover"
+              >
+                Your browser does not support HTML5 video.
+              </video>
+              <span class="pointer-events-none absolute top-3 left-3 px-2.5 py-1 rounded-full bg-brass text-charcoal text-[9px] uppercase tracking-[0.2em] font-semibold shadow">
+                Project Reel
+              </span>
+            </div>
+            <div class="p-6">
+              <p class="text-[10px] uppercase tracking-[0.22em] text-brass font-semibold">Watch The Upgrade</p>
+              <h3 class="font-serif text-xl text-white mt-1">Kitchen Transformation Reel</h3>
+              <p class="text-xs text-stonebg/75 mt-2 leading-relaxed">From installation tools on-site to the finished LED-lit luxury kitchen handover.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. PRIVATE SOURCING & DIASPORA REMOTE SETUP ==================== -->
+  <section id="diaspora" class="py-24 md:py-32 px-6 md:px-10 bg-charcoal text-stonebg relative overflow-hidden">
+    <div class="max-w-7xl mx-auto relative z-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+        <div class="max-w-2xl">
+          <span class="text-xs uppercase tracking-[0.26em] text-brass font-semibold">Who We Help &amp; Our 5-Step Process</span>
+          <h2 class="font-serif text-4xl md:text-5xl text-white mt-3">
+            Buy, Finish &amp; Furnish — Without The Hassle
+          </h2>
+        </div>
+        <p class="text-sm text-stonebg/75 max-w-md font-light leading-relaxed">
+          Built for <span class="text-brass font-medium">Condo Buyers, Diaspora Clients, Investors, Airbnb Hosts &amp; Busy Professionals</span> looking to turn empty units into move-in ready homes.
+        </p>
+      </div>
+
+      <!-- 5-Step Visual Process -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5">
+        <!-- Step 1 -->
+        <div class="p-6 rounded-2xl bg-obsidian border border-white/10 hover:border-brass/60 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <span class="font-serif text-3xl text-brass/80">01.</span>
+            <h3 class="font-serif text-lg text-white mt-3">Consultation</h3>
+            <p class="text-xs text-stonebg/70 mt-2.5 leading-relaxed">
+              Understanding your needs, style, and budget for your condo or home.
+            </p>
+          </div>
+          <span class="mt-5 text-[10px] uppercase tracking-[0.2em] text-brass/90">Step 1</span>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="p-6 rounded-2xl bg-obsidian border border-white/10 hover:border-brass/60 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <span class="font-serif text-3xl text-brass/80">02.</span>
+            <h3 class="font-serif text-lg text-white mt-3">Mood Board &amp; Planning</h3>
+            <p class="text-xs text-stonebg/70 mt-2.5 leading-relaxed">
+              Visualizing your space and creating a detailed plan before work begins.
+            </p>
+          </div>
+          <span class="mt-5 text-[10px] uppercase tracking-[0.2em] text-brass/90">Step 2</span>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="p-6 rounded-2xl bg-obsidian border border-white/10 hover:border-brass/60 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <span class="font-serif text-3xl text-brass/80">03.</span>
+            <h3 class="font-serif text-lg text-white mt-3">Sourcing</h3>
+            <p class="text-xs text-stonebg/70 mt-2.5 leading-relaxed">
+              Finding and procuring furniture, decor, appliances, and finishes.
+            </p>
+          </div>
+          <span class="mt-5 text-[10px] uppercase tracking-[0.2em] text-brass/90">Step 3</span>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="p-6 rounded-2xl bg-obsidian border border-white/10 hover:border-brass/60 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <span class="font-serif text-3xl text-brass/80">04.</span>
+            <h3 class="font-serif text-lg text-white mt-3">Installation &amp; Setup</h3>
+            <p class="text-xs text-stonebg/70 mt-2.5 leading-relaxed">
+              Professional fitting of kitchen cabinets, wardrobes, and furniture.
+            </p>
+          </div>
+          <span class="mt-5 text-[10px] uppercase tracking-[0.2em] text-brass/90">Step 4</span>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="p-6 rounded-2xl bg-obsidian border border-white/10 hover:border-brass/60 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <span class="font-serif text-3xl text-brass/80">05.</span>
+            <h3 class="font-serif text-lg text-white mt-3">Final Styling</h3>
+            <p class="text-xs text-stonebg/70 mt-2.5 leading-relaxed">
+              Adding the finishing touches to create a truly move-in ready home.
+            </p>
+          </div>
+          <span class="mt-5 text-[10px] uppercase tracking-[0.2em] text-brass/90">Move-In Ready</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. GUIDED 3-STEP CONFIGURATOR ==================== -->
+  <section id="configurator" class="py-24 md:py-32 px-6 md:px-10 bg-stonebg">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs uppercase tracking-[0.26em] text-brass-dark font-semibold">Interactive Project Brief</span>
+        <h2 class="font-serif text-4xl md:text-5xl text-charcoal mt-3">
+          Configure Your Space &amp; Setup
+        </h2>
+        <p class="text-sm text-charcoal/70 mt-3 font-light">
+          Skip the endless back-and-forth. Build your tailored brief in 3 quick steps and receive a direct response from our concierge desk.
+        </p>
+      </div>
+
+      <!-- Configurator Card -->
+      <div class="bg-white rounded-3xl border border-charcoal/10 shadow-xl overflow-hidden">
+        <!-- Progress Bar -->
+        <div class="bg-charcoal px-6 md:px-10 py-5 flex items-center justify-between text-xs uppercase tracking-[0.18em] text-stonebg/60">
+          <button onclick="goToStep(1)" id="step-indicator-1" class="text-brass font-semibold transition-colors">01. Service</button>
+          <div class="h-px flex-1 mx-4 bg-white/15"></div>
+          <button onclick="goToStep(2)" id="step-indicator-2" class="transition-colors">02. Location</button>
+          <div class="h-px flex-1 mx-4 bg-white/15"></div>
+          <button onclick="goToStep(3)" id="step-indicator-3" class="transition-colors">03. Budget &amp; Brief</button>
+        </div>
+
+        <div class="p-6 md:p-10">
+          <!-- STEP 1: SERVICE NEEDED -->
+          <div id="config-step-1" class="fade-in">
+            <h3 class="font-serif text-2xl text-charcoal mb-2">What do you need help with?</h3>
+            <p class="text-xs text-charcoal/60 mb-6">Select the primary service for your Kampala property.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="service-options">
+              <!-- Populated/handled via JS -->
+              <button type="button" onclick="selectService('Source a Condo / Home', this)" class="option-card text-left p-5 rounded-2xl border-2 border-charcoal/10 hover:border-brass transition-all">
+                <p class="font-serif text-lg text-charcoal">Source a Condo / Home</p>
+                <p class="text-xs text-charcoal/60 mt-1">Off-market acquisition, negotiation &amp; 360° VR vetting.</p>
+              </button>
+              <button type="button" onclick="selectService('Rent Furnished Apartment', this)" class="option-card text-left p-5 rounded-2xl border-2 border-charcoal/10 hover:border-brass transition-all">
+                <p class="font-serif text-lg text-charcoal">Rent Furnished Apartment</p>
+                <p class="text-xs text-charcoal/60 mt-1">Short or long-stay luxury units with backup power &amp; fiber.</p>
+              </button>
+              <button type="button" onclick="selectService('Custom Kitchen & Wardrobes', this)" class="option-card text-left p-5 rounded-2xl border-2 border-charcoal/10 hover:border-brass transition-all">
+                <p class="font-serif text-lg text-charcoal">Custom Kitchen &amp; Wardrobes</p>
+                <p class="text-xs text-charcoal/60 mt-1">Bespoke joinery, quartz worktops &amp; LED strip detailing.</p>
+              </button>
+              <button type="button" onclick="selectService('Full Turnkey Setup', this)" class="option-card text-left p-5 rounded-2xl border-2 border-charcoal/10 hover:border-brass transition-all">
+                <p class="font-serif text-lg text-charcoal">Full Turnkey Setup</p>
+                <p class="text-xs text-charcoal/60 mt-1">End-to-end sourcing, kitchen, wardrobes &amp; full furnishing.</p>
+              </button>
+            </div>
+            <div class="mt-8 flex justify-end">
+              <button type="button" onclick="goToStep(2)" class="px-8 py-3.5 bg-charcoal hover:bg-obsidian text-white text-xs uppercase tracking-[0.2em] font-semibold rounded-full transition-all">
+                Continue to Location &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 2: KAMPALA LOCATION -->
+          <div id="config-step-2" class="hidden fade-in">
+            <h3 class="font-serif text-2xl text-charcoal mb-2">Preferred Kampala Location</h3>
+            <p class="text-xs text-charcoal/60 mb-6">Choose your ideal neighborhood or hub.</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="location-options">
+              <button type="button" onclick="selectLocation('Kololo', this)" class="loc-card py-4 px-3 rounded-xl border-2 border-charcoal/10 hover:border-brass text-sm font-medium text-charcoal transition-all">Kololo</button>
+              <button type="button" onclick="selectLocation('Naguru', this)" class="loc-card py-4 px-3 rounded-xl border-2 border-charcoal/10 hover:border-brass text-sm font-medium text-charcoal transition-all">Naguru</button>
+              <button type="button" onclick="selectLocation('Muyenga', this)" class="loc-card py-4 px-3 rounded-xl border-2 border-charcoal/10 hover:border-brass text-sm font-medium text-charcoal transition-all">Muyenga</button>
+              <button type="button" onclick="selectLocation('Kyanja', this)" class="loc-card py-4 px-3 rounded-xl border-2 border-charcoal/10 hover:border-brass text-sm font-medium text-charcoal transition-all">Kyanja</button>
+              <button type="button" onclick="selectLocation('Kulambiro', this)" class="loc-card py-4 px-3 rounded-xl border-2 border-charcoal/10 hover:border-brass text-sm font-medium text-charcoal transition-all">Kulambiro</button>
+              <button type="button" onclick="selectLocation('Bugolobi', this)" class="loc-card py-4 px-3 rounded-xl border-2 border-charcoal/10 hover:border-brass text-sm font-medium text-charcoal transition-all">Bugolobi</button>
+              <button type="button" onclick="selectLocation('Munyonyo', this)" class="loc-card py-4 px-3 rounded-xl border-2 border-charcoal/10 hover:border-brass text-sm font-medium text-charcoal transition-all">Munyonyo</button>
+              <button type="button" onclick="selectLocation('Other Area', this)" class="loc-card py-4 px-3 rounded-xl border-2 border-charcoal/10 hover:border-brass text-sm font-medium text-charcoal transition-all">Other Area</button>
+            </div>
+            <div class="mt-8 flex items-center justify-between">
+              <button type="button" onclick="goToStep(1)" class="text-xs uppercase tracking-[0.18em] text-charcoal/60 hover:text-charcoal font-semibold">
+                &larr; Back
+              </button>
+              <button type="button" onclick="goToStep(3)" class="px-8 py-3.5 bg-charcoal hover:bg-obsidian text-white text-xs uppercase tracking-[0.2em] font-semibold rounded-full transition-all">
+                Next: Timeline &amp; Brief &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 3: TIMELINE, BUDGET & SUMMARY -->
+          <div id="config-step-3" class="hidden fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <!-- Selectors + Form -->
+              <div class="space-y-5">
+                <div>
+                  <label class="block text-[10px] uppercase tracking-[0.2em] text-charcoal/70 font-semibold mb-2">Target Timeline</label>
+                  <select id="timeline-select" onchange="updateSummary()" class="w-full p-3.5 rounded-xl border border-charcoal/20 bg-stonebg/50 text-sm focus:outline-none focus:border-brass">
+                    <option value="Immediate (Next 30 Days)">Immediate (Next 30 Days)</option>
+                    <option value="1 – 3 Months">1 – 3 Months</option>
+                    <option value="3 – 6 Months (Planning / Diaspora)">3 – 6 Months (Planning / Diaspora)</option>
+                    <option value="Flexible / Exploring Options">Flexible / Exploring Options</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-[10px] uppercase tracking-[0.2em] text-charcoal/70 font-semibold mb-2">Estimated Budget Tier</label>
+                  <select id="budget-select" onchange="updateSummary()" class="w-full p-3.5 rounded-xl border border-charcoal/20 bg-stonebg/50 text-sm focus:outline-none focus:border-brass">
+                    <option value="Executive Rent ($1,200 – $3,000 / mo)">Executive Rent ($1,200 – $3,000 / mo)</option>
+                    <option value="Kitchen / Wardrobe Fit-Out ($5k – $15k)">Kitchen / Wardrobe Fit-Out ($5k – $15k)</option>
+                    <option value="Full Turnkey Setup ($15k – $40k)">Full Turnkey Setup ($15k – $40k)</option>
+                    <option value="Condo / Home Acquisition ($120k – $450k+)">Condo / Home Acquisition ($120k – $450k+)</option>
+                  </select>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                  <div>
+                    <label class="block text-[10px] uppercase tracking-[0.2em] text-charcoal/70 font-semibold mb-1.5">Your Name</label>
+                    <input type="text" id="client-name" oninput="updateSummary()" placeholder="e.g. David Kato" class="w-full p-3.5 rounded-xl border border-charcoal/20 text-sm focus:outline-none focus:border-brass" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] uppercase tracking-[0.2em] text-charcoal/70 font-semibold mb-1.5">Email or Phone</label>
+                    <input type="text" id="client-contact" oninput="updateSummary()" placeholder="+256 / email@domain.com" class="w-full p-3.5 rounded-xl border border-charcoal/20 text-sm focus:outline-none focus:border-brass" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Generated Project Brief Summary -->
+              <div class="bg-charcoal text-stonebg rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between border-b border-white/15 pb-3 mb-4">
+                    <span class="text-[10px] uppercase tracking-[0.24em] text-brass font-semibold">Project Brief Summary</span>
+                    <span class="w-2 h-2 rounded-full bg-brass"></span>
+                  </div>
+                  <div class="space-y-3 text-xs">
+                    <p><span class="text-stonebg/50 uppercase tracking-wider block text-[10px]">Service</span> <strong id="sum-service" class="text-white text-sm font-medium">Full Turnkey Setup</strong></p>
+                    <p><span class="text-stonebg/50 uppercase tracking-wider block text-[10px]">Location</span> <strong id="sum-location" class="text-white text-sm font-medium">Kololo</strong></p>
+                    <p><span class="text-stonebg/50 uppercase tracking-wider block text-[10px]">Timeline</span> <strong id="sum-timeline" class="text-white text-sm font-medium">Immediate (Next 30 Days)</strong></p>
+                    <p><span class="text-stonebg/50 uppercase tracking-wider block text-[10px]">Budget Tier</span> <strong id="sum-budget" class="text-white text-sm font-medium">Executive Rent ($1,200 – $3,000 / mo)</strong></p>
+                    <p id="sum-note-row" class="hidden"><span class="text-stonebg/50 uppercase tracking-wider block text-[10px]">Selected Reference</span> <strong id="sum-note" class="text-brass text-xs font-medium"></strong></p>
+                  </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="mt-6 pt-4 border-t border-white/15 flex flex-col sm:flex-row gap-3">
+                  <button type="button" onclick="copyBrief()" class="flex-1 py-3 px-4 rounded-full border border-brass/50 text-brass hover:bg-brass/10 text-xs uppercase tracking-[0.16em] font-semibold transition-all">
+                    Copy Brief
+                  </button>
+                  <button type="button" onclick="submitBrief()" class="flex-1 py-3 px-4 rounded-full bg-brass hover:bg-brass-light text-charcoal text-xs uppercase tracking-[0.16em] font-semibold transition-all">
+                    Submit Request
+                  </button>
+                </div>
+
+                <div id="brief-feedback" class="hidden mt-3 text-center text-xs text-brass-light font-medium fade-in"></div>
+              </div>
+            </div>
+
+            <div class="mt-6">
+              <button type="button" onclick="goToStep(2)" class="text-xs uppercase tracking-[0.18em] text-charcoal/60 hover:text-charcoal font-semibold">
+                &larr; Back to Location
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. ARCHITECTURAL FOOTER ==================== -->
+  <footer class="bg-charcoal text-stonebg border-t border-white/10 pt-20 pb-12 px-6 md:px-10">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-16 border-b border-white/10">
+        <!-- Brand -->
+        <div>
+          <p class="font-serif text-2xl tracking-[0.14em] text-white">CHLOE SPACES AND HOMES</p>
+          <p class="text-[9px] uppercase tracking-[0.26em] text-brass mt-1">Designing Spaces. Creating Homes.</p>
+          <p class="text-xs text-stonebg/65 mt-5 leading-relaxed font-light">
+            Elite Condo Solutions &mdash; Condos &amp; houses, kitchen cabinets, wardrobes, interior furnishing, Airbnb setup, and 360° virtual property tours in Uganda.
+          </p>
+        </div>
+
+        <!-- Neighborhoods -->
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.24em] text-brass font-semibold mb-4">Kampala Hubs Served</p>
+          <ul class="space-y-2 text-xs text-stonebg/70">
+            <li>Kololo &amp; Nakasero</li>
+            <li>Naguru &amp; Ntinda</li>
+            <li>Muyenga &amp; Munyonyo</li>
+            <li>Bugolobi &amp; Mbuya</li>
+            <li>Kyanja &amp; Kulambiro</li>
+          </ul>
+        </div>
+
+        <!-- Services -->
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.24em] text-brass font-semibold mb-4">Concierge Divisions</p>
+          <ul class="space-y-2 text-xs text-stonebg/70">
+            <li><a href="#spaces" class="hover:text-brass transition-colors">Furnished Apartments</a></li>
+            <li><a href="#spaces" class="hover:text-brass transition-colors">360° Virtual Reality Tours</a></li>
+            <li><a href="#studio" class="hover:text-brass transition-colors">Bespoke Kitchens Studio</a></li>
+            <li><a href="#studio" class="hover:text-brass transition-colors">Custom Fitted Wardrobes</a></li>
+            <li><a href="#diaspora" class="hover:text-brass transition-colors">Diaspora Remote Setup</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.24em] text-brass font-semibold mb-4">Contact Us Today</p>
+          <p class="text-xs text-stonebg/80">Phone / WhatsApp:<br />+256 761 349 230<br />+256 700 830 807</p>
+          <p class="text-xs text-brass mt-3">chloespacesandhomes@gmail.com</p>
+          <p class="text-xs text-stonebg/80 mt-1">@chloespacesandhomes</p>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-stonebg/45">
+        <p>&copy; 2026 CHLOE SPACES AND HOMES. All rights reserved.</p>
+        <p class="uppercase tracking-[0.2em]">Complete. Style. Transform.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 360° VR TOUR INTERACTIVE MODAL ==================== -->
+  <div id="vr-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/95 backdrop-blur-md p-4 md:p-8">
+    <div class="relative w-full max-w-6xl bg-obsidian rounded-3xl overflow-hidden border border-white/15 shadow-2xl flex flex-col">
+      <!-- Modal Top Bar -->
+      <div class="px-6 py-4 bg-charcoal border-b border-white/10 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.24em] text-brass font-semibold flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-brass animate-pulse"></span> Live 360° VR Walkthrough Simulator
+          </span>
+          <h3 id="vr-title" class="font-serif text-lg md:text-xl text-white mt-0.5">Property Title</h3>
+        </div>
+        <button onclick="closeVRModal()" class="p-2.5 rounded-full bg-white/10 hover:bg-brass hover:text-charcoal text-white transition-all" aria-label="Close VR Tour">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Panoramic Drag Viewport -->
+      <div id="vr-viewport" class="relative w-full h-[55vh] md:h-[65vh] overflow-hidden cursor-grab active:cursor-grabbing bg-black select-none">
+        <!-- Wide Panoramic Layer -->
+        <div
+          id="vr-pan-layer"
+          class="absolute inset-y-0 left-0 h-full bg-cover bg-center"
+          style="width: 220%; transform: translateX(-25%); transition: transform 0.08s ease-out;"
+        >
+          <!-- Hotspot 1: Custom Fitted Wardrobe -->
+          <button
+            onclick="triggerHotspot('Custom Fitted Wardrobe — Engineered Oak & LED')"
+            class="absolute top-[42%] left-[28%] group flex items-center gap-2.5 z-20"
+          >
+            <span class="hotspot-dot w-5 h-5 rounded-full bg-brass border-2 border-white flex items-center justify-center"></span>
+            <span class="px-3.5 py-2 rounded-full bg-charcoal/90 backdrop-blur-md border border-brass/60 text-left shadow-2xl group-hover:bg-brass group-hover:text-charcoal transition-all">
+              <span class="block text-[10px] uppercase tracking-wider font-semibold text-brass group-hover:text-charcoal">Custom Fitted Wardrobe</span>
+              <span class="block text-[10px] text-white/80 group-hover:text-charcoal/80">Request This Finish &rarr;</span>
+            </span>
+          </button>
+
+          <!-- Hotspot 2: Quartz Kitchen Island -->
+          <button
+            onclick="triggerHotspot('Quartz Kitchen Island & Soft-Close Cabinetry')"
+            class="absolute top-[55%] left-[62%] group flex items-center gap-2.5 z-20"
+          >
+            <span class="hotspot-dot w-5 h-5 rounded-full bg-brass border-2 border-white flex items-center justify-center"></span>
+            <span class="px-3.5 py-2 rounded-full bg-charcoal/90 backdrop-blur-md border border-brass/60 text-left shadow-2xl group-hover:bg-brass group-hover:text-charcoal transition-all">
+              <span class="block text-[10px] uppercase tracking-wider font-semibold text-brass group-hover:text-charcoal">Quartz Kitchen Island</span>
+              <span class="block text-[10px] text-white/80 group-hover:text-charcoal/80">View Specs &amp; Quote &rarr;</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Drag Instruction Overlay -->
+        <div class="absolute bottom-5 left-1/2 -translate-x-1/2 px-5 py-2 rounded-full bg-charcoal/80 backdrop-blur-md border border-white/15 text-[11px] uppercase tracking-[0.2em] text-stonebg pointer-events-none">
+          &larr; Drag Left / Right to Pan 360° &bull; Click Hotspots &rarr;
+        </div>
+      </div>
+
+      <!-- Modal Bottom Bar -->
+      <div class="px-6 py-4 bg-charcoal border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+        <p class="text-stonebg/70" id="vr-meta">Kololo &bull; 3 Beds &bull; 24/7 Power Backup &bull; Fiber Ready</p>
+        <button onclick="inquireFromVR()" class="px-6 py-2.5 bg-brass hover:bg-brass-light text-charcoal uppercase tracking-[0.18em] font-semibold rounded-full transition-all">
+          Inquire About This Unit
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // ---------- 1. FLAGSHIP KAMPALA LISTINGS DATA ----------
+    const properties = [
+      {
+        id: 'kololo-penthouse',
+        title: 'The Ridge Sky Suite',
+        location: 'Kololo',
+        price: '$2,800 / mo',
+        status: 'Available Now',
+        statusColor: 'bg-emerald-600 text-white',
+        category: ['available', 'furnished'],
+        beds: 3,
+        baths: 3.5,
+        tags: ['24/7 Power Backup', 'Fiber Ready', 'Diaspora-Friendly'],
+        image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80',
+        panorama: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=85'
+      },
+      {
+        id: 'naguru-residence',
+        title: 'Horizon Courtyard Residence',
+        location: 'Naguru',
+        price: '$245,000',
+        status: 'Available Now',
+        statusColor: 'bg-emerald-600 text-white',
+        category: ['available', 'sale'],
+        beds: 4,
+        baths: 4,
+        tags: ['24/7 Power Backup', 'Bespoke Kitchen', 'Diaspora-Friendly'],
+        image: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1000&q=80',
+        panorama: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=85'
+      },
+      {
+        id: 'muyenga-villa',
+        title: 'Lakeview Terrace Apartment',
+        location: 'Muyenga',
+        price: '$1,950 / mo',
+        status: 'Coming Soon',
+        statusColor: 'bg-brass text-charcoal',
+        category: ['furnished'],
+        beds: 2,
+        baths: 2.5,
+        tags: ['Fiber Ready', 'Custom Wardrobes', 'Lake Views'],
+        image: 'https://images.unsplash.com/photo-1600573472592-401b489a3cdc?auto=format&fit=crop&w=1000&q=80',
+        panorama: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2200&q=85'
+      },
+      {
+        id: 'bugolobi-loft',
+        title: 'Acacia Atelier Furnished Loft',
+        location: 'Bugolobi',
+        price: '$1,500 / mo',
+        status: 'Booked',
+        statusColor: 'bg-charcoal text-white',
+        category: ['furnished'],
+        beds: 2,
+        baths: 2,
+        tags: ['24/7 Power Backup', 'Fiber Ready', 'Turnkey Setup'],
+        image: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=80',
+        panorama: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=2200&q=85'
+      },
+      {
+        id: 'kyanja-duplex',
+        title: 'Oakwood Modern Duplex',
+        location: 'Kyanja',
+        price: '$165,000',
+        status: 'Available Now',
+        statusColor: 'bg-emerald-600 text-white',
+        category: ['available', 'sale'],
+        beds: 3,
+        baths: 3,
+        tags: ['Custom Wardrobes', 'Quartz Island', 'Diaspora-Friendly'],
+        image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80',
+        panorama: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2200&q=85'
+      }
+    ];
+
+    function renderListings(filter = 'all') {
+      const grid = document.getElementById('listings-grid');
+      const filtered = filter === 'all' ? properties : properties.filter(p => p.category.includes(filter));
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="group bg-white rounded-3xl overflow-hidden border border-charcoal/10 shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <!-- Landscape Image -->
+            <div class="relative aspect-[16/10] overflow-hidden bg-charcoal">
+              <img
+                src="${p.image}"
+                onerror="this.src='https://placehold.co/800x500/1A1A1A/C5A059?text=${encodeURIComponent(p.title)}'"
+                alt="${p.title}"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[10px] uppercase tracking-[0.18em] font-semibold ${p.statusColor} shadow-md">
+                ${p.status}
+              </span>
+              <span class="absolute bottom-4 right-4 px-3 py-1 rounded-full bg-charcoal/85 backdrop-blur-sm text-white text-[11px] font-medium">
+                ${p.location}, Kampala
+              </span>
+            </div>
+
+            <!-- Content -->
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="font-serif text-xl text-charcoal leading-snug">${p.title}</h3>
+                <span class="text-sm font-semibold text-brass-dark whitespace-nowrap">${p.price}</span>
+              </div>
+
+              <!-- Specs -->
+              <p class="text-xs text-charcoal/60 mt-2">
+                ${p.beds} Beds &bull; ${p.baths} Baths
+              </p>
+
+              <!-- Tags -->
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                ${p.tags.map(t => `<span class="px-2.5 py-1 rounded-full bg-stonebg text-[10px] uppercase tracking-wider text-charcoal/80 font-medium">${t}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Launch 360 VR Button -->
+          <div class="px-6 pb-6">
+            <button
+              onclick="openVRModal('${p.id}')"
+              class="w-full py-3.5 rounded-full bg-charcoal hover:bg-brass text-white hover:text-charcoal text-xs uppercase tracking-[0.18em] font-semibold transition-all duration-300 flex items-center justify-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9" />
+              </svg>
+              Launch 360° VR Tour
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Filter Buttons Logic
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-charcoal', 'text-white');
+          b.classList.add('border', 'border-charcoal/20', 'text-charcoal');
+        });
+        btn.classList.add('bg-charcoal', 'text-white');
+        btn.classList.remove('border', 'border-charcoal/20', 'text-charcoal');
+        renderListings(btn.dataset.filter);
+      });
+    });
+
+    // ---------- 2. 360° VR MODAL & DRAG PANNING ----------
+    let activeVRProperty = null;
+    let isDraggingVR = false;
+    let startXVR = 0;
+    let currentTranslateVR = -25; // percentage
+
+    function openVRModal(propId) {
+      activeVRProperty = properties.find(p => p.id === propId);
+      if (!activeVRProperty) return;
+
+      document.getElementById('vr-title').textContent = `${activeVRProperty.title} — ${activeVRProperty.location}`;
+      document.getElementById('vr-meta').textContent = `${activeVRProperty.location} • ${activeVRProperty.beds} Beds • ${activeVRProperty.tags.join(' • ')}`;
+      const panLayer = document.getElementById('vr-pan-layer');
+      panLayer.style.backgroundImage = `url('${activeVRProperty.panorama}')`;
+      currentTranslateVR = -25;
+      panLayer.style.transform = `translateX(${currentTranslateVR}%)`;
+
+      const modal = document.getElementById('vr-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeVRModal() {
+      const modal = document.getElementById('vr-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    const vrViewport = document.getElementById('vr-viewport');
+    const vrPanLayer = document.getElementById('vr-pan-layer');
+
+    const startVRDrag = (x) => {
+      isDraggingVR = true;
+      startXVR = x;
+    };
+    const moveVRDrag = (x) => {
+      if (!isDraggingVR) return;
+      const delta = (x - startXVR) / vrViewport.offsetWidth * 45;
+      startXVR = x;
+      currentTranslateVR = Math.max(-52, Math.min(0, currentTranslateVR + delta));
+      vrPanLayer.style.transform = `translateX(${currentTranslateVR}%)`;
+    };
+    const endVRDrag = () => { isDraggingVR = false; };
+
+    vrViewport.addEventListener('mousedown', (e) => startVRDrag(e.clientX));
+    window.addEventListener('mousemove', (e) => moveVRDrag(e.clientX));
+    window.addEventListener('mouseup', endVRDrag);
+
+    vrViewport.addEventListener('touchstart', (e) => startVRDrag(e.touches[0].clientX));
+    window.addEventListener('touchmove', (e) => moveVRDrag(e.touches[0].clientX));
+    window.addEventListener('touchend', endVRDrag);
+
+    function triggerHotspot(featureName) {
+      closeVRModal();
+      briefState.service = 'Custom Kitchen & Wardrobes';
+      briefState.note = `Requested Finish from 360° VR: ${featureName} (${activeVRProperty ? activeVRProperty.title : 'Showroom'})`;
+      updateSummary();
+      goToStep(3);
+      document.getElementById('configurator').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function inquireFromVR() {
+      closeVRModal();
+      if (activeVRProperty) {
+        briefState.location = activeVRProperty.location;
+        briefState.note = `VR Tour Inquiry: ${activeVRProperty.title} (${activeVRProperty.price})`;
+      }
+      updateSummary();
+      goToStep(3);
+      document.getElementById('configurator').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ---------- 3. BEFORE & AFTER TRANSFORMATION SLIDER ----------
+    const compareContainer = document.getElementById('compare-container');
+    const beforeWrapper = document.getElementById('before-wrapper');
+    const sliderHandle = document.getElementById('slider-handle');
+    let isSliding = false;
+
+    function updateSlider(clientX) {
+      const rect = compareContainer.getBoundingClientRect();
+      let pos = ((clientX - rect.left) / rect.width) * 100;
+      pos = Math.max(5, Math.min(95, pos));
+      beforeWrapper.style.width = `${pos}%`;
+      sliderHandle.style.left = `${pos}%`;
+    }
+
+    compareContainer.addEventListener('mousedown', (e) => { isSliding = true; updateSlider(e.clientX); });
+    window.addEventListener('mousemove', (e) => { if (isSliding) updateSlider(e.clientX); });
+    window.addEventListener('mouseup', () => { isSliding = false; });
+
+    compareContainer.addEventListener('touchstart', (e) => { isSliding = true; updateSlider(e.touches[0].clientX); });
+    window.addEventListener('touchmove', (e) => { if (isSliding) updateSlider(e.touches[0].clientX); });
+    window.addEventListener('touchend', () => { isSliding = false; });
+
+    function switchTransformation(mode) {
+      const tabLiving = document.getElementById('tab-living');
+      const tabKitchen = document.getElementById('tab-kitchen');
+      const beforeImg = document.getElementById('before-img');
+      const afterImg = document.getElementById('after-img');
+      const caption = document.getElementById('transform-caption');
+
+      if (mode === 'living') {
+        tabLiving.className = 'px-6 py-2.5 text-xs uppercase tracking-[0.18em] rounded-full bg-brass text-charcoal font-semibold transition-all';
+        tabKitchen.className = 'px-6 py-2.5 text-xs uppercase tracking-[0.18em] rounded-full text-stonebg/75 hover:text-white font-semibold transition-all';
+        beforeImg.src = 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=80';
+        afterImg.src = 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85';
+        caption.innerHTML = '<span class="text-brass font-semibold">Location:</span> Kololo Penthouse Suite &bull; Full sourcing, lighting, custom joinery &amp; staging delivered in 4 weeks.';
+      } else {
+        tabKitchen.className = 'px-6 py-2.5 text-xs uppercase tracking-[0.18em] rounded-full bg-brass text-charcoal font-semibold transition-all';
+        tabLiving.className = 'px-6 py-2.5 text-xs uppercase tracking-[0.18em] rounded-full text-stonebg/75 hover:text-white font-semibold transition-all';
+        beforeImg.src = 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1600&q=80';
+        afterImg.src = 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1600&q=85';
+        caption.innerHTML = '<span class="text-brass font-semibold">Location:</span> Naguru Condominium &bull; Matte acrylic cabinetry, quartz waterfall island &amp; warm LED strip lighting.';
+      }
+    }
+
+    // ---------- 4. GUIDED 3-STEP CONFIGURATOR ----------
+    const briefState = {
+      service: 'Full Turnkey Setup',
+      location: 'Kololo',
+      note: ''
+    };
+
+    function goToStep(step) {
+      [1, 2, 3].forEach(n => {
+        document.getElementById(`config-step-${n}`).classList.add('hidden');
+        const ind = document.getElementById(`step-indicator-${n}`);
+        ind.classList.remove('text-brass', 'font-semibold');
+      });
+      document.getElementById(`config-step-${step}`).classList.remove('hidden');
+      const activeInd = document.getElementById(`step-indicator-${step}`);
+      activeInd.classList.add('text-brass', 'font-semibold');
+      updateSummary();
+    }
+
+    function selectService(service, el) {
+      briefState.service = service;
+      document.querySelectorAll('.option-card').forEach(c => c.classList.remove('border-brass', 'bg-stonebg/60'));
+      el.classList.add('border-brass', 'bg-stonebg/60');
+      updateSummary();
+    }
+
+    function preselectService(service) {
+      briefState.service = service;
+      updateSummary();
+      goToStep(3);
+    }
+
+    function selectLocation(location, el) {
+      briefState.location = location;
+      document.querySelectorAll('.loc-card').forEach(c => c.classList.remove('border-brass', 'bg-stonebg/60'));
+      el.classList.add('border-brass', 'bg-stonebg/60');
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const timeline = document.getElementById('timeline-select').value;
+      const budget = document.getElementById('budget-select').value;
+      document.getElementById('sum-service').textContent = briefState.service;
+      document.getElementById('sum-location').textContent = briefState.location;
+      document.getElementById('sum-timeline').textContent = timeline;
+      document.getElementById('sum-budget').textContent = budget;
+
+      const noteRow = document.getElementById('sum-note-row');
+      if (briefState.note) {
+        noteRow.classList.remove('hidden');
+        document.getElementById('sum-note').textContent = briefState.note;
+      } else {
+        noteRow.classList.add('hidden');
+      }
+    }
+
+    function getBriefText() {
+      const name = document.getElementById('client-name').value || 'Not provided';
+      const contact = document.getElementById('client-contact').value || 'Not provided';
+      const timeline = document.getElementById('timeline-select').value;
+      const budget = document.getElementById('budget-select').value;
+      return `CHLOE SPACES AND HOMES — Project Brief\nName: ${name}\nContact: ${contact}\nService: ${briefState.service}\nLocation: ${briefState.location}\nTimeline: ${timeline}\nBudget Tier: ${budget}${briefState.note ? `\nReference: ${briefState.note}` : ''}`;
+    }
+
+    function copyBrief() {
+      const text = getBriefText();
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+
+      const fb = document.getElementById('brief-feedback');
+      fb.textContent = '✓ Project brief copied to clipboard — paste in email or WhatsApp.';
+      fb.classList.remove('hidden');
+      setTimeout(() => fb.classList.add('hidden'), 4000);
+    }
+
+    function submitBrief() {
+      const fb = document.getElementById('brief-feedback');
+      fb.textContent = '✓ Request received! Our Kampala concierge desk will reach out shortly.';
+      fb.classList.remove('hidden');
+      setTimeout(() => fb.classList.add('hidden'), 5000);
+    }
+
+    // ---------- 5. NAVBAR SCROLL & MOBILE MENU ----------
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        nav.classList.add('bg-charcoal/95', 'backdrop-blur-md', 'shadow-lg', 'border-b', 'border-white/10');
+        nav.classList.remove('bg-transparent');
+      } else {
+        nav.classList.remove('bg-charcoal/95', 'backdrop-blur-md', 'shadow-lg', 'border-b', 'border-white/10');
+        nav.classList.add('bg-transparent');
+      }
+    });
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // Initialize Page
+    renderListings('all');
+    updateSummary();
+  </script>
+</body>
+</html>
